@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+:root {
+  --rose: #c96a7a;
+  --rose-soft: #f6e6ea;
+  --ink: #3f2a2a;
+  --cream: #fffdfc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff7f9, #f1c7cf);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--ink);
+}
+
+.container {
+  max-width: 780px;
+  padding: 50px 24px 70px;
+  text-align: center;
+  animation: fadeIn 1.8s ease;
+}
+
+h1 {
+  font-family: "Georgia", serif;
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.75;
+  margin-bottom: 40px;
+}
+
+button {
+  background: transparent;
+  border: 1.5px solid var(--rose);
+  color: var(--rose);
+  padding: 14px 36px;
+  font-size: 1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: var(--rose);
+  color: white;
+}
+
+.section {
+  display: none;
+  opacity: 0;
+  animation: fadeUp 1.6s ease forwards;
+  margin-top: 50px;
+}
+
+.image-box img {
+  max-width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+.card {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 35px;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.choice-buttons {
+  margin-top: 35px;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.choice-buttons .secondary {
+  border-color: #bda3a8;
+  color: #8f6b72;
+}
+
+.choice-buttons .secondary:hover {
+  background: #bda3a8;
+  color: white;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 1.2rem;
+  opacity: 0.25;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.3; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Claudia</h1>
+  <div class="subtitle">This is something I needed to say.</div>
+
+  <button onclick="start()">Please read</button>
+
+  <div class="section" id="section1">
+    <div class="image-box">
+      <img src="WhatsApp Image 2025-09-21 at 11.04.23_f05f1422.jpg" alt="">
+    </div>
+
+    <div class="card">
+      I know I hurt you.  
+      I know I didn’t protect what mattered most — you.  
+      <br><br>
+      I’m not here to justify it.  
+      Only to say that I finally understand it.
+    </div>
+  </div>
+
+  <div class="section" id="section2">
+    <div class="card">
+      Losing you forced me to look at myself honestly.  
+      The parts I ignored. The parts I need to change.  
+      <br><br>
+      And still, through all of that, one truth remained:
+      <br><br>
+      <strong>I choose you.</strong>
+    </div>
+
+    <div class="choice-buttons">
+      <button onclick="finalMessage()">Continue</button>
+      <button class="secondary" onclick="gentleExit()">I need time</button>
+    </div>
+  </div>
+
+  <div class="section" id="section3">
+    <div class="card">
+      I’m not asking you to forget.  
+      I’m asking for the chance to show growth — calmly, patiently, consistently.
+      <br><br>
+      If there’s even a quiet part of you that still believes in us,  
+      I promise to meet it with respect and effort.
+      <br><br>
+      No pressure.  
+      Just honesty — and an open heart.
+    </div>
+  </div>
+</div>
+
+<script>
+function start() {
+  document.getElementById("section1").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("section2").style.display = "block";
+  }, 2200);
+}
+
+function finalMessage() {
+  document.getElementById("section3").style.display = "block";
+}
+
+function gentleExit() {
+  alert("Take all the time you need. I understand.");
+}
+
+// subtle hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.textContent = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 12000);
+}, 2500);
+</script>
+
+</body>
+</html>
